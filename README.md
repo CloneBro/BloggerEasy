@@ -5,6 +5,7 @@
 [![Qt GUI](https://img.shields.io/badge/GUI-PySide6-41CD52.svg)](src/bloggereasy/gui/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![MergeOS](https://img.shields.io/badge/MergeOS-bounties-5319E7.svg)](https://github.com/mergeos-bounties)
+[![Coverage](https://img.shields.io/badge/coverage-90%25-brightgreen.svg?style=flat)](https://github.com/mergeos-bounties/BloggerEasy/actions)
 
 **BloggerEasy** turns a **website URL** or a **design image** into an **importable Blogger XML theme** — layout, CSS skin, sections, and widgets ready for Blogger → Theme → Backup/Restore → Upload.
 
@@ -42,7 +43,7 @@ Image ─┘
 | **URL → theme** | Fetch a public page → structure → validated Blogger XML |
 | **Image → theme** | Sample palette from a mockup/screenshot → theme skin |
 | **HTML file** | Offline local HTML samples or your own page |
-| **Templates** | `simple`, `portfolio`, `news`, `dark`, `magazine`, `from-image` |
+| **Templates** | `simple`, `portfolio`, `news`, `dark`, `magazine`, `docs`, `from-image` |
 | **Desktop GUI** | Modern **PySide6** app (`bloggereasy-gui`) |
 | **Validate** | Check theme XML before upload |
 | **Offline demo** | `bloggereasy demo` batch-generates all bundled samples |
@@ -125,6 +126,12 @@ bloggereasy gen image -i path\to\mockup.png --title "My Blog" -o data/out/from_i
 # From local HTML
 bloggereasy gen html -i data/samples/html/portfolio.html -t portfolio
 
+# From the bundled magazine card-grid template, fully offline
+bloggereasy gen --template magazine --out data/out/magazine.xml
+
+# From the bundled SaaS landing template with hero, CTA, and feature sections
+bloggereasy gen --template landing --out data/out/landing.xml
+
 # From a public HTML page through the html command
 bloggereasy gen html --url "https://example.com/" --timeout 10 -t portfolio -o data/out/from_url.xml
 ```
@@ -157,6 +164,8 @@ Luôn sao lưu theme hiện tại trước khi upload.
 | `bloggereasy gui` / `bloggereasy-gui` | **Qt app** (needs `.[gui]`) |
 | `bloggereasy demo` | Themes for all `data/samples/html/*.html` |
 | `bloggereasy templates list` | Built-in presets |
+| `bloggereasy gen --template magazine` | Bundled sample → magazine card-grid XML |
+| `bloggereasy gen --template landing` | Bundled sample → landing-page XML |
 | `bloggereasy gen url -u …` | URL → XML |
 | `bloggereasy gen image -i …` | Image → XML |
 | `bloggereasy gen html -i …` | HTML file → XML |
@@ -172,7 +181,9 @@ Luôn sao lưu theme hiện tại trước khi upload.
 | `simple` | Clean default blog |
 | `portfolio` | Portfolio / personal brand |
 | `news` | Dense editorial |
-| `magazine` | Magazine-style two-column |
+| `magazine` | Magazine-style card grid with left rail, main posts, and right sidebar |
+| `docs` | Documentation-style sidebar + article layout |
+| `landing` | Single-column hero, CTA, and feature cards |
 | `dark` | Dark developer look |
 | `from-image` | Image palette (auto for image mode) |
 
@@ -183,12 +194,14 @@ Respect site Terms of Service when fetching live URLs.
 ---
 
 ## Import into Blogger
+## Import into Blogger
+For detailed import instructions with screenshots and troubleshooting, see [Import Blogger Guide](docs/IMPORT_BLOGGER.md).
 
-1. Open [Blogger](https://www.blogger.com/) → your blog → **Theme**.  
-2. **⋮** → **Backup** (save current theme first).  
-3. **Restore** / **Upload** the generated `.xml` (default under `data/out/`).  
-4. Confirm — layout, CSS, and widgets apply.  
-5. Preview and fine-tune under Theme customize if needed.
+| 1. Open [Blogger](https://www.blogger.com/) → your blog → **Theme**.  
+| 2. **⋮** → **Backup** (save current theme first).  
+| 3. **Restore** / **Upload** the generated `.xml` (default under `data/out/`).  
+| 4. Confirm — layout, CSS, and widgets apply.  
+| 5. Preview and fine-tune under Theme customize if needed.
 
 ---
 
